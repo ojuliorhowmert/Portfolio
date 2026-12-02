@@ -1,0 +1,12 @@
+.app>main,.app>footer{position:relative;z-index:1}
+.ambient-wave{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:.42}
+.ambient-wave svg{position:absolute;width:135%;height:112%;left:-17%;top:-6%;animation:wave-drift 13s ease-in-out infinite alternate}
+.ambient-wave path{fill:none;stroke:#ff5263;stroke-width:2.2;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.ambient-wave path:nth-child(2n){stroke:#5b5b61;stroke-width:1.8;opacity:.72}
+.ambient-wave path:nth-child(3n){stroke:#8b303d;stroke-width:1.5;opacity:.65}
+.ambient-wave path:nth-child(4n){stroke:#3b3b42;stroke-width:2.5;opacity:.8}
+.light .ambient-wave{opacity:.16}
+.light .ambient-wave path{stroke:#b51f35}
+.light .ambient-wave path:nth-child(2n){stroke:#77777d}
+.light .ambient-wave path:nth-child(4n){stroke:#a5a5aa}
+@keyframes wave-drift{from{transform:translate3d(-3%,2%,0) scale(1)}to{transform:translate3d(3%,-2%,0) scale(1.06)}}

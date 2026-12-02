@@ -1,0 +1,961 @@
+/* Softer project-card hover: emphasis through depth and contrast, not saturation. */
+.project-card:hover {
+  background: #762a35;
+  color: #f7eeeb;
+  border-color: #c94d5c;
+  box-shadow: 0 18px 40px #00000045;
+  transform: translateY(-8px);
+}
+
+.project-card:hover p,
+.project-card:hover .project-category {
+  color: #ead6d8;
+}
+
+.project-card:hover .card-top {
+  color: #ff9aa5;
+}
+
+.project-card:hover .tags span {
+  border-color: #c9878e;
+  color: #f7eeeb;
+}
+
+.project-heading-side {
+  display: flex;
+  align-items: end;
+  gap: 28px;
+}
+
+.carousel-controls {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.carousel-controls button {
+  width: 38px;
+  height: 38px;
+  border: 1px solid #ffffff3a;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: 18px;
+  transition: .25s ease;
+}
+
+.carousel-controls button:hover {
+  border-color: #ff5263;
+  color: #ff5263;
+  transform: translateY(-2px);
+}
+
+.project-grid {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding: 10px 6px 20px;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.project-grid::-webkit-scrollbar {
+  display: none;
+}
+
+.project-grid .project-card {
+  flex: 0 0 calc((100% - 32px) / 3);
+  scroll-snap-align: start;
+}
+
+.project-carousel {
+  position: relative;
+}
+
+.project-carousel .project-grid {
+  padding-left: 54px;
+  padding-right: 54px;
+}
+
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 5;
+  width: 42px;
+  height: 64px;
+  border: 1px solid #ffffff45;
+  background: #121211cc;
+  color: #a9a69d;
+  cursor: pointer;
+  font: 400 34px/1 'DM Mono', monospace;
+  transform: translateY(-50%);
+  transition: color .25s ease, border-color .25s ease, transform .25s ease, background .25s ease;
+}
+
+.carousel-arrow-left {
+  left: 0;
+}
+
+.carousel-arrow-right {
+  right: 0;
+}
+
+.carousel-arrow:hover {
+  border-color: #ff5263;
+  background: #762a35e6;
+  color: #ff9aa5;
+  transform: translateY(-50%) scale(1.18);
+}
+
+@media (min-width: 751px) {
+  .project-card {
+    position: relative;
+    z-index: 1;
+  }
+
+  .project-card:hover {
+    z-index: 3;
+    transform: translateY(-8px) scale(1.035);
+  }
+
+  .project-grid:has(.project-card:hover) .project-card:not(:hover) {
+    opacity: .7;
+    transform: scale(.965);
+  }
+
+  .project-grid:has(> .project-card:nth-child(1):hover) > .project-card:nth-child(2),
+  .project-grid:has(> .project-card:nth-child(1):hover) > .project-card:nth-child(3) {
+    transform: translateX(12px) scale(.965);
+  }
+
+  .project-grid:has(> .project-card:nth-child(2):hover) > .project-card:nth-child(1) {
+    transform: translateX(-12px) scale(.965);
+  }
+
+  .project-grid:has(> .project-card:nth-child(2):hover) > .project-card:nth-child(3) {
+    transform: translateX(12px) scale(.965);
+  }
+
+  .project-grid:has(> .project-card:nth-child(3):hover) > .project-card:nth-child(1),
+  .project-grid:has(> .project-card:nth-child(3):hover) > .project-card:nth-child(2) {
+    transform: translateX(-12px) scale(.965);
+  }
+}
+
+@media (max-width: 750px) {
+  .project-heading-side {
+    display: block;
+  }
+
+  .carousel-controls {
+    margin-top: 22px;
+  }
+
+  .project-grid .project-card {
+    flex-basis: 86%;
+  }
+
+  .project-carousel .project-grid {
+    padding-left: 48px;
+    padding-right: 48px;
+  }
+
+  .carousel-arrow {
+    width: 34px;
+    height: 56px;
+    font-size: 27px;
+  }
+}
+
+/* Each slide animates on its own. The track stays still, so cards never read
+   as a single connected strip while changing the centered project. */
+.project-carousel .project-grid {
+  gap: 18px;
+  animation: none !important;
+}
+
+.project-carousel .project-grid .project-card {
+  animation-duration: .72s;
+  animation-timing-function: cubic-bezier(.22, 1, .36, 1);
+  animation-fill-mode: both;
+}
+
+.project-carousel .project-grid.direction-right .project-card:nth-child(1) {
+  animation-name: coverflow-card-right-left;
+}
+
+.project-carousel .project-grid.direction-right .project-card:nth-child(2) {
+  animation-name: coverflow-card-right-center;
+}
+
+.project-carousel .project-grid.direction-right .project-card:nth-child(3) {
+  animation-name: coverflow-card-right-right;
+}
+
+.project-carousel .project-grid.direction-left .project-card:nth-child(1) {
+  animation-name: coverflow-card-left-left;
+}
+
+.project-carousel .project-grid.direction-left .project-card:nth-child(2) {
+  animation-name: coverflow-card-left-center;
+}
+
+.project-carousel .project-grid.direction-left .project-card:nth-child(3) {
+  animation-name: coverflow-card-left-right;
+}
+
+@keyframes coverflow-card-right-left {
+  from { transform: translateX(-90px) rotateY(24deg) scale(.84); }
+  to { transform: translateX(28px) rotateY(24deg) scale(.84); }
+}
+
+@keyframes coverflow-card-right-center {
+  from { transform: translateX(90px) rotateY(-24deg) scale(.84); }
+  to { transform: translateZ(34px) scale(1.045); }
+}
+
+@keyframes coverflow-card-right-right {
+  from { transform: translateX(110px) rotateY(-24deg) scale(.84); }
+  to { transform: translateX(-28px) rotateY(-24deg) scale(.84); }
+}
+
+@keyframes coverflow-card-left-left {
+  from { transform: translateX(-110px) rotateY(24deg) scale(.84); }
+  to { transform: translateX(28px) rotateY(24deg) scale(.84); }
+}
+
+@keyframes coverflow-card-left-center {
+  from { transform: translateX(-90px) rotateY(24deg) scale(.84); }
+  to { transform: translateZ(34px) scale(1.045); }
+}
+
+@keyframes coverflow-card-left-right {
+  from { transform: translateX(90px) rotateY(-24deg) scale(.84); }
+  to { transform: translateX(-28px) rotateY(-24deg) scale(.84); }
+}
+
+@media (max-width: 750px) {
+  .project-carousel .project-grid {
+    gap: 0;
+  }
+
+  .project-carousel .project-grid .project-card {
+    animation: none !important;
+  }
+}
+
+/* Coverflow-inspired depth and horizontal motion. */
+.project-carousel {
+  perspective: 1200px;
+}
+
+.project-carousel .project-grid {
+  transform-style: preserve-3d;
+}
+
+.project-carousel .project-card {
+  backface-visibility: hidden;
+}
+
+.project-carousel .project-card:not(.is-center) {
+  opacity: .62;
+  filter: saturate(.72);
+}
+
+.project-carousel .project-card.is-center {
+  opacity: 1;
+  filter: none;
+}
+
+.project-carousel .project-grid.direction-right {
+  animation: carousel-shift-right .75s cubic-bezier(.22, 1, .36, 1);
+}
+
+.project-carousel .project-grid.direction-left {
+  animation: carousel-shift-left .75s cubic-bezier(.22, 1, .36, 1);
+}
+
+@keyframes carousel-shift-right {
+  from { transform: translateX(-70px); }
+  to { transform: translateX(0); }
+}
+
+@keyframes carousel-shift-left {
+  from { transform: translateX(70px); }
+  to { transform: translateX(0); }
+}
+
+/* Final carousel overrides: contain tags and preserve the center emphasis. */
+.project-carousel .project-card {
+  overflow: hidden;
+}
+
+.project-carousel .project-card.is-center {
+  transform: scale(1.035) !important;
+}
+
+.project-carousel .project-card.is-center:hover {
+  transform: translateY(-8px) scale(1.07) !important;
+}
+
+.project-carousel .project-grid.direction-right {
+  animation-duration: .9s;
+}
+
+.project-carousel .project-grid.direction-left {
+  animation-duration: .9s;
+}
+
+.project-viewport {
+  flex: 1;
+  min-width: 0;
+  height: 500px;
+  overflow: hidden;
+}
+
+.project-viewport .project-grid {
+  width: 100%;
+  height: 100%;
+}
+
+/* Fade only while the section enters the viewport; carousel moves stay horizontal. */
+.reveal:not(.is-visible) .project-carousel .project-card {
+  opacity: 0;
+}
+
+.reveal.is-visible .project-carousel .project-card.is-center {
+  opacity: 1;
+}
+
+.reveal.is-visible .project-carousel .project-card:not(.is-center) {
+  opacity: .62;
+}
+
+/* Restore card sizing and keep carousel movement independent from hover transforms. */
+.project-carousel .project-grid {
+  width: 100%;
+}
+
+.project-carousel .project-card {
+  min-height: 380px;
+  animation: none;
+  transition: background .3s ease, color .3s ease, border-color .3s ease, box-shadow .3s ease, transform .3s ease, opacity .3s ease;
+}
+
+.project-carousel .project-grid.direction-right {
+  animation: carousel-shift-right .4s cubic-bezier(.22, 1, .36, 1);
+}
+
+.project-carousel .project-grid.direction-left {
+  animation: carousel-shift-left .4s cubic-bezier(.22, 1, .36, 1);
+}
+
+@keyframes carousel-shift-right {
+  from { opacity: .55; transform: translateX(-22px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes carousel-shift-left {
+  from { opacity: .55; transform: translateX(22px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@media (max-width: 750px) {
+  .project-carousel .project-card {
+    min-height: 330px;
+  }
+
+  .project-viewport {
+    height: 440px;
+  }
+}
+
+/* Stable carousel stage and stronger center-card movement. */
+.project-carousel {
+  min-height: 500px;
+  align-items: center;
+}
+
+.project-carousel .project-grid {
+  height: 500px;
+  min-height: 500px;
+  align-items: center;
+}
+
+.project-carousel .project-card {
+  height: 460px;
+  min-height: 460px;
+  align-self: center;
+}
+
+.project-carousel .tags {
+  max-height: none;
+  overflow: visible;
+}
+
+.project-carousel .project-card.is-center {
+  z-index: 2;
+  transform: scale(1.035);
+}
+
+.project-carousel .project-card.is-center:hover {
+  transform: translateY(-8px) scale(1.07);
+}
+
+.project-carousel .project-grid .project-card:not(.is-center):first-child {
+  transform: translateX(-12px) scale(.965);
+}
+
+.project-carousel .project-grid .project-card:not(.is-center):last-child {
+  transform: translateX(12px) scale(.965);
+}
+
+.project-carousel .project-card:hover {
+  z-index: 3;
+  transform: translateY(-8px) scale(1.035) !important;
+}
+
+.project-carousel .project-card.is-center:hover {
+  transform: translateY(-8px) scale(1.07) !important;
+}
+
+.project-carousel .project-grid.direction-right {
+  animation: carousel-shift-right .65s cubic-bezier(.22, 1, .36, 1);
+}
+
+.project-carousel .project-grid.direction-left {
+  animation: carousel-shift-left .65s cubic-bezier(.22, 1, .36, 1);
+}
+
+@media (max-width: 750px) {
+  .project-carousel {
+    min-height: 440px;
+  }
+
+  .project-carousel .project-grid {
+    height: 440px;
+    min-height: 440px;
+  }
+
+  .project-carousel .project-card {
+    height: 420px;
+    min-height: 420px;
+  }
+
+  .project-carousel .project-card.is-center {
+    transform: scale(1.015);
+  }
+
+  .project-carousel .project-card.is-center:hover {
+    transform: translateY(-6px) scale(1.04);
+  }
+}
+
+/* Independent slide motion: only the cards change position; the track stays still. */
+.project-carousel .project-grid {
+  gap: 18px;
+  animation: none !important;
+}
+
+.project-carousel .project-grid .project-card {
+  animation-duration: .72s;
+  animation-timing-function: cubic-bezier(.22, 1, .36, 1);
+  animation-fill-mode: both;
+}
+
+.project-carousel .project-grid.direction-right .project-card:nth-child(1) { animation-name: coverflow-card-right-left; }
+.project-carousel .project-grid.direction-right .project-card:nth-child(2) { animation-name: coverflow-card-right-center; }
+.project-carousel .project-grid.direction-right .project-card:nth-child(3) { animation-name: coverflow-card-right-right; }
+.project-carousel .project-grid.direction-left .project-card:nth-child(1) { animation-name: coverflow-card-left-left; }
+.project-carousel .project-grid.direction-left .project-card:nth-child(2) { animation-name: coverflow-card-left-center; }
+.project-carousel .project-grid.direction-left .project-card:nth-child(3) { animation-name: coverflow-card-left-right; }
+
+@keyframes coverflow-card-right-left {
+  from { transform: translateX(-90px) rotateY(24deg) scale(.84); }
+  to { transform: translateX(28px) rotateY(24deg) scale(.84); }
+}
+@keyframes coverflow-card-right-center {
+  from { transform: translateX(90px) rotateY(-24deg) scale(.84); }
+  to { transform: translateZ(34px) scale(1.045); }
+}
+@keyframes coverflow-card-right-right {
+  from { transform: translateX(110px) rotateY(-24deg) scale(.84); }
+  to { transform: translateX(-28px) rotateY(-24deg) scale(.84); }
+}
+@keyframes coverflow-card-left-left {
+  from { transform: translateX(-110px) rotateY(24deg) scale(.84); }
+  to { transform: translateX(28px) rotateY(24deg) scale(.84); }
+}
+@keyframes coverflow-card-left-center {
+  from { transform: translateX(-90px) rotateY(24deg) scale(.84); }
+  to { transform: translateZ(34px) scale(1.045); }
+}
+@keyframes coverflow-card-left-right {
+  from { transform: translateX(90px) rotateY(-24deg) scale(.84); }
+  to { transform: translateX(-28px) rotateY(-24deg) scale(.84); }
+}
+
+@media (max-width: 750px) {
+  .project-carousel .project-grid { gap: 0; }
+  .project-carousel .project-grid .project-card { animation: none !important; }
+}
+
+/* Orange navigation accents for the scrollbar and carousel arrows. */
+.carousel-arrow,
+.carousel-arrow-left,
+.carousel-arrow-right {
+  color: #ff8a3d;
+}
+
+.carousel-arrow:hover {
+  color: #ffb067;
+  text-shadow: 0 0 16px #ff8a3d88;
+}
+
+/* Transparent portrait treatment for the hero. */
+.hero-visual .portrait-frame {
+  width: min(430px, 84%);
+  aspect-ratio: 1122 / 1402;
+  overflow: visible;
+  background: transparent;
+  filter: none;
+  border: 0;
+  box-shadow: none;
+}
+
+.hero-visual .portrait-frame img {
+  object-fit: contain;
+  object-position: center bottom;
+  filter: grayscale(.18) contrast(1.08) drop-shadow(0 24px 28px #0009);
+}
+
+.hero-visual .portrait-frame::after {
+  background: radial-gradient(circle at 53% 28%, #ff526326, transparent 43%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.hero-visual::after {
+  content: '';
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  border: 1px solid #ff526344;
+  border-radius: 50%;
+  transform: rotate(-18deg) scaleX(1.45);
+  pointer-events: none;
+}
+
+.light .hero-visual .portrait-frame img {
+  filter: grayscale(.18) contrast(1.08) drop-shadow(0 24px 28px #17171433);
+}
+
+@media (max-width: 750px) {
+  .hero-visual .portrait-frame {
+    width: min(360px, 86%);
+  }
+
+  .hero-visual::after {
+    width: 290px;
+    height: 290px;
+  }
+}
+
+.cookie-policy-trigger {
+  flex: 0 0 auto;
+  margin-left: auto;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: #88857b;
+  cursor: pointer;
+  font: 10px 'DM Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.cookie-policy-trigger:hover,
+.cookie-policy-trigger:focus-visible {
+  color: #ff5263;
+}
+
+.cookie-policy-dialog {
+  width: min(560px, calc(100% - 40px));
+  border: 1px solid #ffffff38;
+  padding: 0;
+  background: #171716;
+  color: #f2efe8;
+}
+
+.cookie-policy-dialog::backdrop {
+  background: #000b;
+  backdrop-filter: blur(4px);
+}
+
+.cookie-policy-dialog > div {
+  padding: 32px;
+}
+
+.cookie-policy-dialog h2 {
+  font-size: clamp(32px, 5vw, 52px);
+  margin: 16px 0 24px;
+}
+
+.cookie-policy-dialog p:not(.section-index) {
+  color: #b8b5ac;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.cookie-policy-close {
+  margin-top: 18px;
+  border: 1px solid #ff5263;
+  padding: 12px 16px;
+  background: transparent;
+  color: #ff5263;
+  cursor: pointer;
+  font: 10px 'DM Mono', monospace;
+  text-transform: uppercase;
+}
+
+@media (max-width: 750px) {
+  .cookie-policy-trigger {
+    display: block;
+    margin: 18px 0 0;
+  }
+
+  .cookie-policy-dialog > div {
+    padding: 24px;
+  }
+}
+
+/* Replace the text monogram with the supplied hummingbird mark. */
+.topbar .logo {
+  width: 68px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  background: url('/ativo-3.png') center / contain no-repeat;
+  color: transparent;
+  font-size: 0;
+  letter-spacing: 0;
+  filter: saturate(1.12) contrast(1.08) drop-shadow(0 4px 8px #ff526344);
+  transition: transform .3s ease, filter .3s ease;
+}
+
+.topbar .logo span {
+  display: none;
+}
+
+.topbar .logo:hover {
+  transform: translateY(-2px) scale(1.04);
+  filter: saturate(1.2) contrast(1.12) drop-shadow(0 5px 12px #ff526366);
+}
+
+@media (max-width: 750px) {
+  .topbar .logo {
+    width: 58px;
+    height: 42px;
+  }
+}
+
+/* Orange wave accents complement the red and graphite background lines. */
+.ambient-wave path:nth-child(1),
+.ambient-wave path:nth-child(5) {
+  stroke: #ff5263;
+}
+
+.ambient-wave path:nth-child(2),
+.ambient-wave path:nth-child(7) {
+  stroke: #686871;
+  opacity: .78;
+}
+
+.ambient-wave path:nth-child(3),
+.ambient-wave path:nth-child(6) {
+  stroke: #ff8a3d;
+  stroke-width: 1.8;
+  opacity: .72;
+}
+
+.ambient-wave path:nth-child(4),
+.ambient-wave path:nth-child(8) {
+  stroke: #34343b;
+  stroke-width: 2.4;
+  opacity: .82;
+}
+
+/* Keep the project cards expressive in the light theme as well. */
+.light .project-carousel .project-card {
+  background: #f5e8ea;
+  border-color: #8f2d42;
+}
+
+.light .project-carousel .project-card:hover,
+.light .project-carousel .project-card.is-center {
+  background: #8f2d42;
+  color: #fff7f5;
+  border-color: #8f2d42;
+}
+
+.light .project-carousel .project-card:hover p,
+.light .project-carousel .project-card:hover .project-category,
+.light .project-carousel .project-card.is-center p,
+.light .project-carousel .project-card.is-center .project-category {
+  color: #f8dfe2;
+}
+
+.light .project-carousel .project-card:hover .card-top,
+.light .project-carousel .project-card.is-center .card-top {
+  color: #ffc1c8;
+}
+
+.light .project-carousel .project-card:hover .tags span,
+.light .project-carousel .project-card.is-center .tags span {
+  border-color: #e9aeb6;
+}
+
+/* A local line group sits behind the transparent portrait. */
+.hero-visual::before {
+  content: '';
+  position: absolute;
+  width: 620px;
+  height: 235px;
+  border: 1px solid #ff8a3d66;
+  border-radius: 50%;
+  transform: rotate(-24deg) translateY(12px);
+  box-shadow: 0 0 0 22px #ff52631c, 0 0 0 44px #68687118;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-visual .portrait-frame,
+.hero-visual .orbit,
+.hero-visual .vertical-note {
+  z-index: 1;
+}
+
+.project-carousel .project-card:not(.is-center) {
+  cursor: pointer;
+}
+
+.project-carousel .project-card:not(.is-center):focus-visible {
+  outline: 1px solid #ff334f;
+  outline-offset: 6px;
+}
+
+
+/* Swiper-like coverflow: the center card stays in front while its neighbors
+   remain visible, angled, and slightly recessed in the same horizontal track. */
+.project-carousel .project-viewport {
+  perspective: 1200px;
+  perspective-origin: center center;
+}
+
+.project-carousel .project-grid {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.project-carousel .project-grid .project-card {
+  backface-visibility: hidden;
+  transition: transform .45s cubic-bezier(.22, 1, .36, 1),
+    opacity .45s ease, filter .45s ease, border-color .45s ease;
+}
+
+.project-carousel .project-grid .project-card:not(.is-center):first-child {
+  transform: translateX(28px) rotateY(24deg) scale(.84);
+  transform-origin: right center;
+  opacity: .72;
+  filter: saturate(.72) brightness(.84);
+}
+
+.project-carousel .project-grid .project-card:not(.is-center):last-child {
+  transform: translateX(-28px) rotateY(-24deg) scale(.84);
+  transform-origin: left center;
+  opacity: .72;
+  filter: saturate(.72) brightness(.84);
+}
+
+.project-carousel .project-grid .project-card.is-center {
+  transform: translateZ(34px) scale(1.045);
+  filter: none;
+}
+
+.project-carousel .project-grid .project-card.is-center:hover {
+  transform: translateZ(44px) translateY(-8px) scale(1.08) !important;
+}
+
+.project-carousel .project-grid .project-card:not(.is-center):hover {
+  filter: saturate(.9) brightness(.95);
+}
+
+.project-carousel .project-grid.direction-right {
+  animation: coverflow-shift-right .75s cubic-bezier(.22, 1, .36, 1);
+}
+
+.project-carousel .project-grid.direction-left {
+  animation: coverflow-shift-left .75s cubic-bezier(.22, 1, .36, 1);
+}
+
+@keyframes coverflow-shift-right {
+  from { transform: translateX(-92px); }
+  to { transform: translateX(0); }
+}
+
+@keyframes coverflow-shift-left {
+  from { transform: translateX(92px); }
+  to { transform: translateX(0); }
+}
+
+@media (max-width: 750px) {
+  .project-carousel .project-viewport {
+    perspective: none;
+  }
+
+  .project-carousel .project-grid .project-card.is-center {
+    transform: scale(1.02) !important;
+  }
+
+  .project-carousel .project-grid .project-card.is-center:hover {
+    transform: translateY(-6px) scale(1.045) !important;
+  }
+}
+
+/* The center card is the circular carousel reference. */
+.project-carousel .project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  overflow: hidden;
+  padding: 10px 6px 20px;
+}
+
+.project-carousel .project-card {
+  min-width: 0;
+  width: auto;
+  animation: circular-card-in .35s ease both;
+}
+
+.project-carousel .project-card.is-center {
+  border-color: #ffffff55;
+}
+
+@keyframes circular-card-in {
+  from { opacity: .45; transform: translateY(8px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 750px) {
+  .project-carousel .project-grid {
+    grid-template-columns: 1fr;
+    padding: 10px 0 20px;
+  }
+
+  .project-carousel .project-card:not(.is-center) {
+    display: none;
+  }
+}
+
+/* Keep navigation outside the cards, without a square frame. */
+.project-carousel {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.project-carousel .project-grid {
+  flex: 1;
+  min-width: 0;
+  padding-left: 6px;
+  padding-right: 6px;
+}
+
+.carousel-arrow,
+.carousel-arrow-left,
+.carousel-arrow-right {
+  position: static;
+  flex: 0 0 34px;
+  width: 34px;
+  min-height: 64px;
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  transform: none;
+}
+
+.carousel-arrow:hover {
+  background: transparent;
+  transform: scale(1.35);
+}
+
+@media (max-width: 750px) {
+  .project-carousel {
+    gap: 4px;
+  }
+
+  .project-carousel .project-grid {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .carousel-arrow,
+  .carousel-arrow-left,
+  .carousel-arrow-right {
+    flex-basis: 28px;
+    width: 28px;
+    min-height: 56px;
+    font-size: 27px;
+  }
+}
+
+/* Final coverflow behavior: the cards animate independently, not as one strip. */
+.project-carousel .project-grid {
+  gap: 18px;
+  animation: none !important;
+}
+
+.project-carousel .project-grid .project-card {
+  animation-duration: .72s;
+  animation-timing-function: cubic-bezier(.22, 1, .36, 1);
+  animation-fill-mode: both;
+}
+
+.project-carousel .project-grid.direction-right .project-card:nth-child(1) { animation-name: coverflow-card-right-left; }
+.project-carousel .project-grid.direction-right .project-card:nth-child(2) { animation-name: coverflow-card-right-center; }
+.project-carousel .project-grid.direction-right .project-card:nth-child(3) { animation-name: coverflow-card-right-right; }
+.project-carousel .project-grid.direction-left .project-card:nth-child(1) { animation-name: coverflow-card-left-left; }
+.project-carousel .project-grid.direction-left .project-card:nth-child(2) { animation-name: coverflow-card-left-center; }
+.project-carousel .project-grid.direction-left .project-card:nth-child(3) { animation-name: coverflow-card-left-right; }
+
+@keyframes coverflow-card-right-left {
+  from { transform: translateX(-90px) rotateY(24deg) scale(.84); }
+  to { transform: translateX(28px) rotateY(24deg) scale(.84); }
+}
+@keyframes coverflow-card-right-center {
+  from { transform: translateX(90px) rotateY(-24deg) scale(.84); }
+  to { transform: translateZ(34px) scale(1.045); }
+}
+@keyframes coverflow-card-right-right {
+  from { transform: translateX(110px) rotateY(-24deg) scale(.84); }
+  to { transform: translateX(-28px) rotateY(-24deg) scale(.84); }
+}
+@keyframes coverflow-card-left-left {
+  from { transform: translateX(-110px) rotateY(24deg) scale(.84); }
+  to { transform: translateX(28px) rotateY(24deg) scale(.84); }
+}
+@keyframes coverflow-card-left-center {
+  from { transform: translateX(-90px) rotateY(24deg) scale(.84); }
+  to { transform: translateZ(34px) scale(1.045); }
+}
+@keyframes coverflow-card-left-right {
+  from { transform: translateX(90px) rotateY(-24deg) scale(.84); }
+  to { transform: translateX(-28px) rotateY(-24deg) scale(.84); }
+}
+
+@media (max-width: 750px) {
+  .project-carousel .project-grid { gap: 0; }
+  .project-carousel .project-grid .project-card { animation: none !important; }
+}
