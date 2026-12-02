@@ -637,7 +637,7 @@
   height: 48px;
   display: inline-flex;
   align-items: center;
-  background: url('/ativo-3.png') center / contain no-repeat;
+  background: var(--logo-url) center / contain no-repeat;
   color: transparent;
   font-size: 0;
   letter-spacing: 0;

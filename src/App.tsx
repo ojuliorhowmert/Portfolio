@@ -39,6 +39,7 @@ const extraProjects = {
 }
 
 function App() {
+  const baseUrl = import.meta.env.BASE_URL
   const [dark, setDark] = useState(true)
   const [language, setLanguage] = useState<Language>('pt')
   const [isScrolled, setIsScrolled] = useState(false)
@@ -128,7 +129,7 @@ function App() {
     elements.forEach((element) => observer.observe(element))
     return () => observer.disconnect()
   }, [])
-  return <div className={dark ? 'app dark' : 'app light'}>
+  return <div className={dark ? 'app dark' : 'app light'} style={{ '--logo-url': `url(${baseUrl}ativo-3.png)` } as React.CSSProperties}>
     <div className="ambient-wave" aria-hidden="true"><svg viewBox="0 0 1600 900" preserveAspectRatio="none">
       <path d="M-100 190 C 210 40, 420 330, 760 170 S 1270 40, 1710 220" />
       <path d="M-100 285 C 220 105, 440 430, 780 265 S 1290 120, 1710 320" />
@@ -141,7 +142,7 @@ function App() {
     </svg></div>
     <header className={`topbar${isScrolled ? ' scrolled' : ''}`}><a className="logo" href="#top">JR<span>.</span></a><nav aria-label="Main navigation">{t.nav.map((item, index) => <a href={['#sobre', '#atuacao', '#projetos', '#contato'][index]} key={item}>{item}</a>)}</nav><div className="header-actions"><div className="language-switcher" aria-label="Language selector"><button className={language === 'pt' ? 'active' : ''} onClick={() => setLanguage('pt')}>PT</button><button className={language === 'en' ? 'active' : ''} onClick={() => setLanguage('en')}>EN</button></div><button className="theme-button" onClick={() => setDark(!dark)} aria-label="Toggle theme">{dark ? '☼' : '☾'}</button></div></header>
     <main id="top">
-      <section className="hero section-grid"><div className="hero-copy"><p className="eyebrow">{t.greeting}</p><h1>Júlio<br /><em>Rhowmert</em></h1><p className="hero-subtitle">{t.subtitle}</p><p className="hero-intro">{t.intro}</p><div className="actions"><a className="button primary" href="#projetos">{t.work} <span>↗</span></a><a className="text-link" href="#contato">{t.talk}</a></div></div><div className="hero-visual"><div className="portrait-frame"><img src="/avatar.jpeg" alt="Júlio Rhowmert" /></div><span className="orbit orbit-one" /><span className="orbit orbit-two" /><p className="vertical-note">{t.vertical}</p></div></section>
+      <section className="hero section-grid"><div className="hero-copy"><p className="eyebrow">{t.greeting}</p><h1>Júlio<br /><em>Rhowmert</em></h1><p className="hero-subtitle">{t.subtitle}</p><p className="hero-intro">{t.intro}</p><div className="actions"><a className="button primary" href="#projetos">{t.work} <span>↗</span></a><a className="text-link" href="#contato">{t.talk}</a></div></div><div className="hero-visual"><div className="portrait-frame"><img src={`${baseUrl}avatar.jpeg`} alt="Júlio Rhowmert" /></div><span className="orbit orbit-one" /><span className="orbit orbit-two" /><p className="vertical-note">{t.vertical}</p></div></section>
       <section id="sobre" className="about section-grid reveal"><div><p className="section-index">{t.aboutIndex}</p><h2>{t.aboutTitle}</h2></div><div className="about-copy"><p className="lead">{t.aboutLead}</p><p>{t.aboutText}</p><div className="stats"><div><strong>60+</strong><span>{t.stats[0]}</span></div><div><strong>3</strong><span>{t.stats[1]}</span></div><div><strong>5+</strong><span>{t.stats[2]}</span></div></div></div></section>
       <section id="atuacao" className="services reveal"><div className="section-heading"><p className="section-index">{t.servicesIndex}</p><h2>{t.servicesTitle}</h2></div><div className="service-list">{t.services.map((service, index) => <article key={service[0]}><span>0{index + 1}</span><h3>{service[0]}</h3><p>{service[1]}</p></article>)}</div></section>
       <section id="projetos" className="projects reveal"><div className="section-heading project-heading"><div><p className="section-index">{t.projectsIndex}</p><h2>{t.projectsTitle}</h2></div><div className="project-heading-side"><p>{t.projectsIntro}</p></div></div><div className="project-carousel"><button className="carousel-arrow carousel-arrow-left" type="button" onClick={() => moveProjects(-1)} aria-label="Previous project">&lt;</button><div className="project-viewport"><div key={projectCenter} className={`project-grid direction-${projectDirection > 0 ? 'right' : 'left'}`}>{visibleProjects.map(({ project, index, position }) => { const [category, title, text, tags] = project as [string, string, string, string[]]; return <article className={`project-card${position === 0 ? ' is-center' : ''}`} key={`${title}-${index}`}><div className="card-top"><span>0{index + 1}</span><span>↗</span></div><p className="project-category">{category}</p><h3>{title}</h3><p>{text}</p><div className="tags">{tags.map(tag => <span key={tag}>{tag}</span>)}</div></article> })}</div></div><button className="carousel-arrow carousel-arrow-right" type="button" onClick={() => moveProjects(1)} aria-label="Next project">&gt;</button></div></section>
