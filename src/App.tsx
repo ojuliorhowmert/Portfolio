@@ -149,7 +149,7 @@ function App() {
       <section className="experience section-grid reveal"><div><p className="section-index">{t.experienceIndex}</p><h2>{t.experienceTitle}</h2></div><div className="timeline">{t.experiences.map((item, index) => <article key={`${item[0]}-${index}`}><div className="timeline-meta"><span>{item[0]}</span><span>{item[1]}</span></div><h3>{item[2]}</h3><p>{item[3]}</p></article>)}</div></section>
       <section className="skills reveal"><p className="section-index">{t.skillsIndex}</p><div className="skill-cloud">{skills.map(skill => <span key={skill}>{skill}</span>)}</div></section>
       <section id="contato" className="contact reveal"><p className="section-index">{t.contactIndex}</p><h2>{t.contactTitle}</h2><a className="email" href="mailto:rhowmertjulio97@gmail.com">rhowmertjulio97@gmail.com <span>↗</span></a><div className="contact-footer"><span>{t.location}</span><div><a href="https://www.linkedin.com/in/juliocrrodrigues/" target="_blank" rel="noreferrer">LinkedIn</a><a href="https://wa.me/5531999825097" target="_blank" rel="noreferrer">WhatsApp</a></div></div></section>
-    </main><footer><span>© 2026 Júlio Rhowmert</span><span>{t.footer}</span></footer>
+    </main><footer><span>© 2026 Júlio Rhowmert</span><span>{' '}{t.footer}</span></footer>
   </div>
 }
 export default App
